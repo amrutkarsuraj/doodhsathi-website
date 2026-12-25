@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DoodhSathi dairy software</title>
+<meta name="claude:search" content="Website for DoodhSathi, Windows software for milk collection centres. Visitors read what the app does, try a sample milk entry on a 3D rate chart, and see collection, settlement and backup screens. Blue and milk white, with a 3D steel milk can standing in rippling milk. In English and Marathi. A product landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DoodhSathi (दूधसाथी) is Windows software for milk collection centres. It records each farmer's milk, finds the rate from fat and SNF, and settles the payment, without internet.">
+<meta name="theme-color" content="#0052ac">
+<meta property="og:title" content="DoodhSathi dairy software">
+<meta property="og:description" content="Milk collection, rate chart, advances, feed and farmer payment in one Windows app that works without internet.">
+<link rel="icon" type="image/png" href="./icon-192.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="brand" href="#top"><img src="./logo_mark.png" alt="" width="40" height="40"><span><b>Doodh</b><i>Sathi</i></span></a>
+  <nav id="links" aria-label="Main">
+    <a href="#why" data-t="n1">Why switch</a>
+    <a href="#try" data-t="n2">Try an entry</a>
+    <a href="#features" data-t="n3">Features</a>
+    <a href="#start" data-t="n4">Getting started</a>
+    <a href="#questions" data-t="n5">Questions</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / भाषा">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="mr" aria-pressed="false" lang="mr">मराठी</button>
+  </div>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span></button>
+</header>
+
+<main id="main">
+<section id="top">
+  <canvas id="milk" aria-hidden="true"></canvas>
+  <div class="pitch">
+    <h1 data-t="h1">From milk collection to farmer payment, in one app</h1>
+    <p data-t="h2">DoodhSathi records each farmer’s milk, finds the rate from fat and SNF, and settles the payment. It runs on your Windows computer and needs no internet.</p>
+    <p class="actions"><a class="button light" href="#try" data-t="h3">Try an entry</a><a class="button line" href="#features" data-t="h4">See the features</a></p>
+  </div>
+</section>
+
+<section id="why" class="band">
+  <div class="head">
+    <h2 data-t="w0">What changes when the register goes digital</h2>
+  </div>
+  <div class="book">
+    <div class="pair titles"><h3 data-t="wa">On paper</h3><h3 data-t="wb">In DoodhSathi</h3></div>
+    <div class="pair"><p data-t="w1a">The rate is looked up by hand for every can.</p><p data-t="w1b">Type fat and SNF. The rate and the amount fill in.</p></div>
+    <div class="pair"><p data-t="w2a">Advances, cattle feed and deductions sit in separate books.</p><p data-t="w2b">All three come off the farmer’s payment on their own.</p></div>
+    <div class="pair"><p data-t="w3a">Settlement day means totalling every farmer’s page.</p><p data-t="w3b">Pick the dates once and every farmer’s total is worked out.</p></div>
+    <div class="pair"><p data-t="w4a">When a farmer owes more than the milk earned, it is easy to lose track.</p><p data-t="w4b">The balance carries forward to the next payment.</p></div>
+    <div class="pair"><p data-t="w5a">One wet or lost register, and the record is gone.</p><p data-t="w5b">A copy is saved every day to the pen drive or folder you choose.</p></div>
+  </div>
+</section>
+
+<section id="try" class="band">
+  <div class="head">
+    <h2 data-t="t0">Try an entry</h2>
+    <p data-t="t1">Move fat and SNF. The app finds that reading on the rate chart and prices the can.</p>
+  </div>
+  <div class="bench">
+    <form onsubmit="return false">
+      <div class="seg" role="group" aria-label="Milk type">
+        <button type="button" data-kind="cow" aria-pressed="true" data-t="t2">Cow</button>
+        <button type="button" data-kind="buffalo" aria-pressed="false" data-t="t3">Buffalo</button>
+      </div>
+      <label for="litres"><span data-t="t4">Litres</span><input id="litres" type="number" inputmode="decimal" min="0" max="999" step="0.1"></label>
+      <label for="fat"><span data-t="t5">Fat</span><output id="fat-out" for="fat"></output><input id="fat" type="range" step="1"></label>
+      <label for="snf"><span>SNF</span><output id="snf-out" for="snf"></output><input id="snf" type="range" step="1"></label>
+      <dl>
+        <div><dt data-t="t6">Lacto</dt><dd id="lacto"></dd></div>
+        <div><dt data-t="t7">Rate per litre</dt><dd id="rate"></dd></div>
+        <div class="pay"><dt data-t="t8">Payable</dt><dd id="amount" aria-live="polite"></dd></div>
+      </dl>
+    </form>
+    <figure class="landscape">
+      <div class="view"><canvas id="chart" role="img" aria-label="3D rate chart. Each bar is the rate for one fat and SNF reading."></canvas><span id="tag"></span></div>
+      <figcaption><span><b data-t="t5b">Fat</b> <span id="fat-range"></span></span><span><b>SNF</b> <span id="snf-range"></span></span><span data-t="t9">Drag to turn. Tap a bar to try that reading.</span></figcaption>
+    </figure>
+  </div>
+  <p class="note" data-t="t10">Sample rates. In the app you enter a base rate and the change for each 0.1 of fat and SNF, and it builds the whole chart, separately for cow and buffalo, morning and evening.</p>
+</section>
+
+<section id="features" class="band">
+  <div class="head">
+    <h2 data-t="f0">What the app does, from the first can to the payment slip</h2>
+    <p data-t="f00">The screens below are drawn with sample data.</p>
+  </div>
+
+  <article>
+    <div class="say">
+      <h3 data-t="f1">Collect milk with one hand on the number pad</h3>
+      <p data-t="f1p">Type the farmer’s number and the name appears. Enter moves to the next box, the decimal point goes in by itself, and lacto, rate and amount are worked out for you.</p>
+      <ul><li data-t="f1a">Morning and evening shifts</li><li data-t="f1b">Cow and buffalo cans from the same farmer</li><li data-t="f1c">Stops the same can being entered twice</li></ul>
+    </div>
+    <div class="space"><div class="app" data-tilt>
+      <div class="bar"><b>Milk Collection Entry</b><span>Morning shift</span></div>
+      <div class="boxes lift"><div><small>Farmer</small>104 Meena Pawar</div><div><small>Liter</small>10.0</div><div><small>Fat</small>4.0</div><div><small>SNF</small>8.5</div><div class="auto"><small>Lacto</small>29.2</div><div class="auto"><small>Rate</small>40.00</div></div>
+      <div class="total pop"><small>Payable</small>₹400.00</div>
+      <table><thead><tr><th>Farmer</th><th>Type</th><th>Liter</th><th>Amount</th></tr></thead><tbody>
+        <tr><td>101 Ramesh Patil</td><td>Cow</td><td>12.5</td><td>493.75</td></tr>
+        <tr><td>102 Sunita Jadhav</td><td>Buffalo</td><td>8.0</td><td>440.00</td></tr>
+        <tr><td>103 Anil Shinde</td><td>Cow</td><td>9.5</td><td>365.75</td></tr></tbody>
+        <tfoot><tr><td>Total</td><td></td><td>30.0</td><td>1,299.50</td></tr></tfoot></table>
+    </div></div>
+  </article>
+
+  <article>
+    <div class="say">
+      <h3 data-t="f2">Keep advances, feed and deductions beside the milk</h3>
+      <p data-t="f2p">Give an advance, sell a bag of feed or note a deduction against the farmer’s number. Each one waits there until that farmer is paid, and is counted only once.</p>
+      <ul><li data-t="f2a">Voucher numbers for advances and deductions</li><li data-t="f2b">Feed list with supplier, bag weight and rate</li><li data-t="f2c">History for each farmer</li></ul>
+    </div>
+    <div class="space"><div class="app" data-tilt>
+      <div class="bar"><b>101 Ramesh Patil</b><span>01/12 to 10/12/2026</span></div>
+      <div class="ledger">
+        <div class="lift"><span>Milk</span><b>5,480.00</b></div>
+        <div class="lift less"><span>Advance <small>05/12</small></span><b>−1,000.00</b></div>
+        <div class="lift less"><span>Cattle feed <small>07/12</small></span><b>−900.00</b></div>
+        <div class="lift less"><span>Deduction <small>09/12</small></span><b>−150.00</b></div>
+        <div class="lift less"><span>Previous balance</span><b>−230.00</b></div>
+      </div>
+      <div class="total pop"><small>Net payable</small>₹3,200.00</div>
+    </div></div>
+  </article>
+
+  <article>
+    <div class="say">
+      <h3 data-t="f3">Settle every farmer in one go</h3>
+      <p data-t="f3p">Choose the dates and the app works out each farmer’s net amount. Pay one farmer at a time, or save the whole settlement together.</p>
+      <ul><li data-t="f3a">Cash, UPI or bank, with a reference number</li><li data-t="f3b">Anything a farmer still owes carries forward</li><li data-t="f3c">Delete a wrong payment and its entries open again</li></ul>
+    </div>
+    <div class="space"><div class="app" data-tilt>
+      <div class="bar"><b>Bulk Settlement</b><span>01/12 to 10/12/2026</span></div>
+      <table><thead><tr><th>Farmer</th><th>Milk</th><th>Less</th><th>Net</th></tr></thead><tbody>
+        <tr><td>101 Ramesh Patil</td><td>5,480</td><td>2,280</td><td>3,200</td></tr>
+        <tr><td>102 Sunita Jadhav</td><td>7,915</td><td>600</td><td>7,315</td></tr>
+        <tr><td>103 Anil Shinde</td><td>1,260</td><td>1,800</td><td class="owe">−540</td></tr></tbody></table>
+      <p class="carry lift">103 Anil Shinde: ₹540 carried forward</p>
+      <div class="total pop"><small>To pay, 2 farmers</small>₹10,515.00</div>
+    </div></div>
+  </article>
+
+  <article>
+    <div class="say">
+      <h3 data-t="f4">Hand the farmer a printed slip</h3>
+      <p data-t="f4p">The receipt shows milk, every deduction and the net amount, on 80 mm roll paper. Reports print on A4 or save as PDF, with your dairy’s name at the top.</p>
+      <ul><li data-t="f4a">Collection, payment and farmer statement</li><li data-t="f4b">Advance, deduction and feed registers</li><li data-t="f4c">Any dates you choose</li></ul>
+    </div>
+    <div class="space"><div class="printer" data-tilt>
+      <div class="slip"><b>Payment Receipt</b>
+        <p><span>Farmer</span><span>101 Ramesh Patil</span></p><p><span>Period</span><span>01/12 to 10/12/2026</span></p><hr>
+        <p><span>Milk</span><span>5,480.00</span></p><p><span>Advance</span><span>1,000.00</span></p><p><span>Deduction</span><span>150.00</span></p><p><span>Feed</span><span>900.00</span></p><p><span>Previous balance</span><span>−230.00</span></p><hr>
+        <p class="net"><span>Net</span><span>₹3,200.00</span></p><p><span>Mode</span><span>UPI</span></p></div>
+      <div class="machine"><i></i><span></span></div>
+    </div></div>
+  </article>
+</section>
+
+<section id="also" class="band">
+  <h2 data-t="a0">Also in the app</h2>
+  <dl>
+    <div><dt data-t="a1">Dashboard</dt><dd data-t="a1p">Today’s litres and revenue, average fat and SNF, and the last seven days for cow and buffalo.</dd></div>
+    <div><dt data-t="a2">Farmer records</dt><dd data-t="a2p">Number, village, mobile, milk type and bank details in one place.</dd></div>
+    <div><dt data-t="a3">Collection centres</dt><dd data-t="a3p">Add each centre with its own payment cycle, and book milk against it.</dd></div>
+    <div><dt data-t="a4">Rates by date</dt><dd data-t="a4p">A new chart starts from the date you set. Older entries keep their old rate.</dd></div>
+    <div><dt data-t="a5">Backup and restore</dt><dd data-t="a5p">One copy a day to your own folder, and one button to bring it back.</dd></div>
+    <div><dt data-t="a6">PIN lock</dt><dd data-t="a6p">The app asks for your PIN each time it opens.</dd></div>
+    <div><dt data-t="a7">Text size and colours</dt><dd data-t="a7p">Make the letters larger, or pick a theme that suits your screen.</dd></div>
+    <div><dt data-t="a8">No internet needed</dt><dd data-t="a8p">Every record stays on your own computer.</dd></div>
+  </dl>
+</section>
+
+<section id="start" class="band">
+  <div class="head"><h2 data-t="s0">Four steps to the first entry</h2><p data-t="s00">You need a computer with Windows 10 or Windows 11.</p></div>
+  <ol>
+    <li><h3 data-t="s1">Copy the app</h3><p data-t="s1p">Unzip the DoodhSathi folder on your computer and open it.</p></li>
+    <li><h3 data-t="s2">Set your PIN</h3><p data-t="s2p">Write it down and keep it safe. A forgotten PIN cannot be recovered.</p></li>
+    <li><h3 data-t="s3">Choose a backup folder</h3><p data-t="s3p">A pen drive or a Google Drive folder. After that, the copy is taken daily.</p></li>
+    <li><h3 data-t="s4">Add centres, farmers and rates</h3><p data-t="s4p">Then open Collection and enter the first can.</p></li>
+  </ol>
+</section>
+
+<section id="questions" class="band">
+  <h2 data-t="q0">Questions dairy owners ask</h2>
+  <div>
+    <details open><summary data-t="q1">Does it work when the internet or network is down?</summary><p data-t="q1p">Yes. Milk entry, rates, payment and printing all work without internet. You need it only if your backup folder is an online one such as Google Drive.</p></details>
+    <details><summary data-t="q2">What if my computer breaks?</summary><p data-t="q2p">Install DoodhSathi on another computer and restore the latest backup. Records live only on your computer, so choose the backup folder on the first day.</p></details>
+    <details><summary data-t="q3">Can a farmer bring both cow and buffalo milk?</summary><p data-t="q3p">Yes. Each can is its own entry with its own fat, SNF and rate, and both are added into the same payment.</p></details>
+    <details><summary data-t="q4">Can two computers share the same records?</summary><p data-t="q4p">Not at present. Each installation keeps its own records.</p></details>
+    <details><summary data-t="q5">Which language is the app in?</summary><p data-t="q5p">The screens are mainly in English, with Marathi in parts of the settings. The install guide is in English and Marathi.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <img src="./logo_full.png" alt="DoodhSathi, दूधसाथी. तुमचा डिजिटल दूधसाथी" width="610" height="640" loading="lazy">
+  <div>
+    <h2 data-t="z0">Bring your register to the computer</h2>
+    <div id="contact"><p data-t="z1">Ask for a demo, or for help setting up your dairy.</p><p id="ways" class="actions"></p></div>
+    <p class="small"><a href="#try" data-t="n2b">Try an entry</a><a href="#features" data-t="n3b">Features</a><a href="#start" data-t="n4b">Getting started</a><a href="#questions" data-t="n5b">Questions</a></p>
+  </div>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DoodhSathi dairy software</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DoodhSathi (दूधसाथी) is Windows software for milk collection centres. It records each farmer's milk, finds the rate from fat and SNF, and settles the payment, without internet.">
+<meta name="theme-color" content="#06192c">
+<meta property="og:title" content="DoodhSathi dairy software">
+<meta property="og:description" content="12.5 litres, fat 3.8, SNF 8.6. How much is this can worth? See the app work it out.">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+<link rel="icon" type="image/png" href="./icon-192.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header data-ground="night">
+  <a class="brand" href="#ask"><img src="./logo_mark.png" alt="" width="38" height="38"><span>DoodhSathi</span></a>
+  <nav aria-label="Main"><a href="#payday" data-t="n1">Payday</a><a href="#tour" data-t="n2">Look around</a><a href="#start" data-t="n3">Getting started</a><a href="#questions" data-t="n4">Questions</a></nav>
+  <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="en">English</button><button type="button" data-lang="mr" lang="mr">मराठी</button></div>
+</header>
+
+<main id="main">
+<section id="ask" class="scene" data-ground="night">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="beat ask">
+      <h1 data-t="h1">How much is this can worth?</h1>
+      <p class="reading"><span data-t="r1">Cow</span><span data-t="r2">12.5 litres</span><span data-t="r3">Fat 3.8</span><span data-t="r4">SNF 8.6</span></p>
+      <p class="rule" data-t="h2">The dairy pays ₹38.50 a litre at fat 3.5 and SNF 8.5. Every 0.1 of fat above that adds 30 paise, and every 0.1 of SNF adds 10.</p>
+      <p class="answers"><button type="button" data-guess="low">₹481.25</button><button type="button" data-guess="right">₹493.75</button><button type="button" data-guess="high">₹500.00</button></p>
+      <p class="hint" data-t="h3">Pick one, and DoodhSathi will work it out in front of you.</p>
+    </div>
+    <div class="beat"><h2 data-t="b1">Type the farmer’s number</h2><p data-t="b1p">Name and milk type fill in, and the last can shows underneath.</p><img loading="lazy" src="./app/entry-1.webp" alt="Milk collection entry with farmer 101, Suresh Jadhav, filled in" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="b2">Then litres, fat and SNF</h2><p data-t="b2p">Enter moves to the next box, so one hand stays on the number pad.</p><img loading="lazy" src="./app/entry-3.webp" alt="The entry with 12.5 litres and fat 3.8 typed in" width="2400" height="1500"></div>
+    <div class="beat"><p class="amount" id="amount">₹493.75</p>
+      <p class="verdict"><span class="v-none" data-t="v0">The rate chart says ₹39.50 a litre for this milk. Times 12.5 litres, that is the farmer’s money.</span><span class="v-low" data-t="v1">You said ₹481.25. That pays the base rate and misses the extra fat and SNF: ₹12.50 short.</span><span class="v-right" data-t="v2">You got it. DoodhSathi does this for every can, as soon as SNF is typed.</span><span class="v-high" data-t="v3">You said ₹500.00. That is ₹6.25 too much, on one can.</span></p><img loading="lazy" src="./app/entry-4.webp" alt="The entry shows rate 39.50 and payable ₹493.75" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="b4">Saved. Next farmer.</h2><p data-t="b4p">The boxes clear for the next can, and this one joins the day’s list.</p><img loading="lazy" src="./app/entry-5.webp" alt="The app confirms: Collection Saved Successfully" width="2400" height="1500"></div>
+  </div>
+</section>
+
+<section id="payday" class="scene right" data-ground="day">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="beat"><h2 data-t="p0">Fifteen days later, it’s payday</h2><p data-t="p0p">Suresh has also taken an advance and a bag of feed. What does he get?</p><img loading="lazy" src="./app/pay-0.webp" alt="Payment entry for farmer 101 with dates chosen" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="p1">One press takes it all off</h2>
+      <dl><div><dt data-t="l1">Milk</dt><dd>13,521.85</dd></div><div><dt data-t="l2">Advance</dt><dd>−1,500.00</dd></div><div><dt data-t="l3">Feed</dt><dd>−1,450.00</dd></div><div><dt data-t="l4">Deduction</dt><dd>−120.00</dd></div></dl><p class="amount">₹10,451.85</p><img loading="lazy" src="./app/pay-1.webp" alt="Net amount payable ₹10,451.85" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="p2">He leaves with a printed slip</h2><p data-t="p2p">Milk, every deduction and the net amount, on 80 mm roll paper.</p><img loading="lazy" src="./app/receipt.webp" alt="Payment receipt with Print button" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="p3">Or settle all twelve at once</h2><p class="amount">₹1,53,908</p><p data-t="p3p">Choose the dates and press Generate. Anything a farmer still owes carries forward.</p><img loading="lazy" src="./app/bulk-1.webp" alt="Bulk settlement for twelve farmers" width="2400" height="1500"></div>
+  </div>
+</section>
+
+<section id="tour" data-ground="field">
+  <div class="head"><h2 data-t="t0">Go on, open something</h2><p data-t="t0p">This is the app’s own home screen, filled with a sample dairy. Every tile opens.</p></div>
+  <div class="desk">
+    <div class="window" id="window"><div class="home" id="home"><img src="./app/dashboard.webp" srcset="./app/dashboard-s.webp 1280w, ./app/dashboard.webp 2400w" sizes="(max-width: 859px) 190vw, 68vw" loading="lazy" alt="DoodhSathi home screen with ten tiles, today’s collection and a seven-day trend" width="2400" height="1500"></div><div class="open" id="open" hidden><img alt="" width="2400" height="1500"></div><button type="button" id="back" hidden><span data-t="t1">Back to home</span></button></div>
+    <div class="say" aria-live="polite"><h3 id="say-h"></h3><p id="say-p"></p><p class="seen" id="seen"></p></div>
+  </div>
+  <div class="names" id="names"></div>
+</section>
+
+<section id="facts" data-ground="ghee">
+  <div class="fact"><h2 data-t="f1">No internet needed</h2><p data-t="f1p">Entry, rates, payment and printing all run on your own Windows computer.</p></div>
+  <div class="fact"><h2 data-t="f2">A copy every day</h2><p data-t="f2p">Choose a pen drive or folder once. The backup is taken daily, and one button brings it back.</p></div>
+  <div class="fact"><h2 data-t="f3">Opens with your PIN</h2><p data-t="f3p">It is asked each time the app opens. Keep it safe, because a forgotten PIN cannot be recovered.</p></div>
+</section>
+
+<section id="start" data-ground="milk">
+  <h2 data-t="s0">Four steps to your first can</h2>
+  <ol>
+    <li><h3 data-t="s1">Copy the app</h3><p data-t="s1p">Unzip the DoodhSathi folder on a Windows 10 or 11 computer and open it.</p></li>
+    <li><h3 data-t="s2">Set your PIN</h3><p data-t="s2p">Write it down somewhere safe.</p></li>
+    <li><h3 data-t="s3">Choose a backup folder</h3><p data-t="s3p">A pen drive or a Google Drive folder.</p></li>
+    <li><h3 data-t="s4">Add centres, farmers and rates</h3><p data-t="s4p">Then open Collection and enter the first can.</p></li>
+  </ol>
+</section>
+
+<section id="questions" data-ground="milk">
+  <h2 data-t="q0">Before you ask</h2>
+  <div>
+    <details open><summary data-t="q2">What if my computer breaks?</summary><p data-t="q2p">Install DoodhSathi on another computer and restore the latest backup. Records live only on your computer, so choose the backup folder on the first day.</p></details>
+    <details><summary data-t="q3">Can a farmer bring both cow and buffalo milk?</summary><p data-t="q3p">Yes. Each can is its own entry with its own fat, SNF and rate, and both are added into the same payment.</p></details>
+    <details><summary data-t="q4">Can two computers share the same records?</summary><p data-t="q4p">Not at present. Each installation keeps its own records.</p></details>
+    <details><summary data-t="q5">Which language is the app in?</summary><p data-t="q5p">The screens are mainly in English, with Marathi in parts of the settings. The install guide is in English and Marathi.</p></details>
+  </div>
+</section>
+</main>
+
+<footer id="yours" data-ground="night">
+  <h2 data-t="z0">And your next can?</h2>
+  <div class="calc">
+    <div class="kinds" role="group" aria-label="Milk type"><button type="button" data-kind="cow" data-t="r1b">Cow</button><button type="button" data-kind="buffalo" data-t="r1c">Buffalo</button></div>
+    <label><span data-t="c1">Litres</span><output id="o-l"></output><input id="i-l" type="range" min="1" max="40" step="0.5" value="12.5"></label>
+    <label><span data-t="c2">Fat</span><output id="o-f"></output><input id="i-f" type="range"></label>
+    <label><span>SNF</span><output id="o-s"></output><input id="i-s" type="range"></label>
+    <p class="amount" id="yours-amount"></p><canvas id="yours-can" aria-hidden="true"></canvas><p class="at"><span id="yours-rate"></span> <span data-t="c3">a litre, at sample rates. In the app you set your own.</span></p>
+  </div>
+  <div id="contact"><p data-t="z1">Ask for a demo, or for help setting up your dairy.</p><p id="ways"></p></div>
+  <p class="end"><span>DoodhSathi, दूधसाथी</span><a href="#ask" data-t="z2">Back to the first can</a></p>
+</footer>
+<script type="module" src="/src/new/main.js"></script>
+</body>
+</html>

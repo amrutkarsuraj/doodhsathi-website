@@ -1,0 +1,48 @@
+/* Option 2, on top of style.css */
+.look-2 .stage { background: #6f8b86; color: #fff; }
+.look-2 .stage .button, .look-2 .stage .chips span { box-shadow: 0 5px 0 rgb(6 34 24 / .45); }
+.look-2 .stage .button.line { box-shadow: 0 5px 0 #00285a; }
+@media (min-width: 860px) { .look-2 .pitch p { max-width: 27em; } }
+.look-2 .mural { inset: 0; width: auto; transform: none; }
+.look-2 .mural > * { position: absolute; }
+
+/* The cow's feet, 79% down the picture, stand on the edge of the milk. */
+.photo { --w: max(115vw, 158vh); --h: calc(var(--w) / 1.5); right: 0; top: calc(var(--hz) - var(--h) * .79); width: var(--w); height: var(--h); transform-origin: 72% 79%; transform: translateX(calc(var(--p) * 40px)) scale(calc(1.02 + var(--p) * .1)); }
+.photo img { display: block; width: 100%; height: 100%; max-width: none; }
+.scrim { inset: 0; background: linear-gradient(90deg, rgb(5 30 24 / .86), rgb(5 30 24 / .66) 34%, transparent 62%), linear-gradient(rgb(5 30 24 / .4), transparent 40%); }
+.look-2 .floor { top: calc(var(--hz) - 26px); background: linear-gradient(transparent, #fff 72px); }
+.shade { position: absolute; left: -50%; bottom: 8%; width: 62%; height: 44%; background: radial-gradient(closest-side, rgb(4 26 14 / .5), transparent); }
+.mist { left: -30%; top: calc(var(--hz) - 52vh); width: 90%; height: 24vh; background: radial-gradient(closest-side, rgb(255 255 255 / .62), transparent); }
+.mist.b { left: 30%; top: calc(var(--hz) - 62vh); width: 110%; opacity: .8; }
+.swallows { fill: #14231d; width: 130px; }
+.mural .swallows { left: 0; top: 17%; }
+
+.look-2 footer { background: #3d5148; color: #fff; min-height: min(56vw, 860px, max(100vh - 90px, 480px)); display: flex; flex-direction: column; justify-content: space-between; }
+.look-2 footer::before { content: none; }
+.herd { position: absolute; inset: 0; overflow: hidden; }
+.herd img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform-origin: 30% 80%; }
+.herd::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(14 30 40 / .8), rgb(14 30 40 / .5) 34%, transparent 56%, transparent 78%, rgb(8 22 14 / .78)); }
+.herd .swallows { position: absolute; top: 30%; left: 0; }
+.look-2 .foot { position: relative; width: 100%; }
+.credit { position: relative; padding-block: 0 18px !important; font-size: 14px; }
+
+@media (max-width: 859px) {
+  .photo { --w: max(100vw, 78vh); --h: calc(var(--w) / .7333); right: auto; left: calc(var(--w) * -.12); top: calc(var(--hz) - var(--h) * .767); transform-origin: 40% 76%; }
+  .scrim { background: linear-gradient(rgb(5 30 24 / .88), rgb(5 30 24 / .7) 44%, transparent 62%); }
+  .look-2 footer { min-height: 640px; }
+}
+
+.motion .photo img { animation: breathe 26s ease-in-out infinite alternate; transform-origin: 72% 79%; }
+.motion .herd img { animation: breathe 30s ease-in-out infinite alternate; }
+.motion .shade { animation: shade 34s linear infinite -12s; }
+.motion .mist { animation: mist 38s ease-in-out infinite alternate; }
+.motion .mist.b { animation: mist 52s ease-in-out infinite alternate-reverse; }
+.motion .swallows { animation: fly 30s linear infinite -9s; }
+.motion .herd .swallows { animation: fly 36s linear infinite -20s; }
+.motion .swallows path { transform-box: fill-box; transform-origin: center; animation: flap .32s ease-in-out infinite alternate; }
+.motion .swallows path:nth-child(2) { animation-delay: -.12s; } .motion .swallows path:nth-child(3) { animation-delay: -.22s; }
+@keyframes breathe { from { transform: none; } to { transform: scale(1.05); } }
+@keyframes shade { from { transform: translateX(-30%); } to { transform: translateX(330%); } }
+@keyframes mist { from { transform: translateX(-14%); } to { transform: translateX(34%); } }
+@keyframes fly { from { transform: translate(-160px, 40px); } 50% { transform: translate(50vw, -30px); } to { transform: translate(calc(100vw + 60px), 24px); } }
+@keyframes flap { to { transform: scaleY(.3); } }

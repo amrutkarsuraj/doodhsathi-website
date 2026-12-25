@@ -1,0 +1,31 @@
+/* Option 6, on top of style.css */
+.look-6 .stage, .look-6 footer { --plaster: radial-gradient(40% 30% at 20% 20%, rgb(255 255 255 / .07), transparent), radial-gradient(30% 40% at 75% 60%, rgb(0 0 0 / .1), transparent), var(--specks); color: #fff; background: var(--plaster), #266b66; }
+.look-6 .stage .button, .look-6 .stage .chips span { box-shadow: 0 5px 0 #0c2a2b; }
+.look-6 .stage .button.line { background: #a3262a; box-shadow: 0 5px 0 #5c1216; }
+.look-6 .floor { background: linear-gradient(#d5d8d4, #fff 12%); }
+.room, .shop { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+.look-6 footer::before { content: none; }
+.look-6 .shop { height: clamp(360px, 29vw, 620px); overflow: hidden; }
+@media (min-width: 860px) { .look-6 .pitch p { max-width: 26em; } }
+@media (max-width: 859px) { .look-6 .mural { left: calc(50% - 125px); } .hang6 { display: none; } }
+
+.shutter { transform: translateY(-292px); }
+.motion .shutter { transition: transform 2.6s cubic-bezier(.45, .05, .3, 1) .3s; }
+.motion .shop:not(.on) .shutter { transform: none; }
+.motion .queue { transition: transform .8s cubic-bezier(.3, 1.4, .5, 1) calc(1s + var(--i) * .14s), opacity .3s calc(1s + var(--i) * .14s); }
+.motion .shop:not(.on) .queue { transform: translateY(-60px); opacity: 0; }
+.motion .lamp { animation: flicker 2.2s steps(1) .3s 1 both; }
+.motion .tube ellipse { animation: flicker 2.2s steps(1) .3s 1 both; }
+.motion .sheet6 { transform-origin: 0 -7px; animation: sheet6 5s ease-in-out infinite alternate; }
+.motion .key6 { animation: key6 9s steps(1) infinite; }
+.motion g:nth-of-type(2) > .key6 { animation-name: key6b; } .motion g:nth-of-type(3) > .key6 { animation-name: key6c; } .motion g:nth-of-type(4) > .key6 { animation-name: key6d; }
+.motion .sum6 { animation: sum6 9s infinite; transform-box: fill-box; transform-origin: right; }
+.motion .keys6 path { animation: tap6 2.4s steps(1) calc(var(--k) * -.1s) infinite; }
+@keyframes flicker { 0% { opacity: .15; } 18% { opacity: 1; } 24% { opacity: .2; } 40% { opacity: .9; } 46% { opacity: .15; } 62%, 100% { opacity: 1; } }
+@keyframes sheet6 { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+@keyframes key6 { 0%, 96% { opacity: 0; } 5% { opacity: 1; } }
+@keyframes key6b { 0%, 96% { opacity: 0; } 14% { opacity: 1; } }
+@keyframes key6c { 0%, 96% { opacity: 0; } 23% { opacity: 1; } }
+@keyframes key6d { 0%, 96% { opacity: 0; } 32% { opacity: 1; } }
+@keyframes sum6 { 0%, 42% { opacity: 0; transform: scale(.6); } 47% { opacity: 1; transform: scale(1.12); } 50%, 95% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes tap6 { 0% { fill: #6f7c83; } 5% { fill: #aeb7bb; } }

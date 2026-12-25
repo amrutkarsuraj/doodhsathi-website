@@ -1,0 +1,61 @@
+/* Option 4, on top of style.css */
+.look-4 .stage, .look-4 footer { --pen: #1f3f9f; --sheet: #f8f1dc; color: #14244f;
+  background: linear-gradient(90deg, transparent calc(max(5vw, 18px, (100vw - 1240px) / 2) - 13px), #d6606b 0 calc(max(5vw, 18px, (100vw - 1240px) / 2) - 11.5px), transparent 0 calc(max(5vw, 18px, (100vw - 1240px) / 2) - 9px), #d6606b 0 calc(max(5vw, 18px, (100vw - 1240px) / 2) - 7.5px), transparent 0),
+    repeating-linear-gradient(transparent 0 37px, rgb(120 160 205 / .5) 37px 38px), var(--specks), radial-gradient(80% 80% at 50% 40%, transparent, #d9bd8566), var(--sheet); }
+.look-4 .stage .button, .look-4 .stage .chips span { box-shadow: 0 5px 0 #c9b88f; }
+.look-4 .stage .button.light { box-shadow: 0 0 0 2px #1f3f9f, 0 6px 0 #1f3f9f; }
+.look-4 .stage .button.line { box-shadow: 0 5px 0 #00285a; }
+.look-4 .mural { left: 50%; }
+.look-4 .floor { background: linear-gradient(#ece9e4, #fff 14%); }
+.page { display: block; width: 100%; height: auto; overflow: visible; }
+.ink { fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.take .ink, .p-tail .ink { stroke-width: 4.6; }
+.ink.bold, .take .ink.bold, .p-tail .ink.bold { stroke-width: 6.4; }
+.page > .ink.bold { stroke-width: 3.4; }
+.ink.thin, .take .ink.thin { stroke-width: 1.7; opacity: .75; }
+.take .ink.thin { stroke-width: 3; }
+.ink.one { stroke-width: 3.6; }
+.ink.paper, .paper .ink, .blank { fill: var(--sheet); }
+.ink.fill { fill: var(--pen); }
+.dot { fill: var(--pen); }
+.page text { font: 400 44px Kalam, var(--font); fill: var(--pen); text-anchor: middle; }
+.p-far { opacity: .72; transform: translateY(calc(var(--p) * -24px)); }
+
+@media (min-width: 860px) { .look-4 .pitch p { max-width: 26em; } }
+.entries { position: absolute; right: calc(50% - 50vw + max(5vw, 18px, (100vw - 1240px) / 2)); bottom: calc(100% - 210px); width: min(43vw, 600px); color: #1f3f9f; font: 400 clamp(20px, 1.9vw, 27px)/38px Kalam, var(--font); }
+.entries p { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr) 1.4fr; text-align: right; }
+.entries p > :first-child { text-align: left; }
+.entries .print { font: 600 15px/38px var(--font); color: #b3404c; border-bottom: 2px solid #d6606b; }
+
+.look-4 footer::before { height: 34px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='34'%3E%3Cpath d='M4 12L18 22M18 12L4 22M26 17h14' stroke='%23fff3e2' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x, #a11d2b; }
+.desk .page { width: max(100%, 1100px); }
+.desk { overflow: hidden; }
+
+@media (max-width: 859px) {
+  .entries, .p-birds { display: none; }
+  .look-4 .mural { left: calc(50% - 95px); }
+}
+
+.motion .ink { stroke-dasharray: 1.001; stroke-dashoffset: 1.001; animation: ink var(--dur) ease-in-out var(--at) forwards; }
+.motion .ink.fill { fill-opacity: 0; animation: ink var(--dur) ease-in-out var(--at) forwards, soak .4s calc(var(--at) + var(--dur)) forwards; }
+.motion .ink.one { animation-timing-function: linear; }
+.motion .desk:not(.on) :is(.ink, .late) { animation-play-state: paused; }
+.motion .late { opacity: 0; animation: soak-in .4s var(--at) forwards; }
+.motion .take { visibility: hidden; animation: take .66s steps(1) calc(var(--k) * -.22s) infinite; }
+.motion .p-tail { transform-origin: 900px 104px; animation: p-tail 2.4s ease-in-out infinite alternate; }
+.motion .p-palm { animation: p-palm 3.8s ease-in-out infinite alternate; }
+.motion .p-birds { animation: p-birds 16s ease-in-out infinite alternate; }
+.motion .entries p:not(.print) { clip-path: inset(0 100% 0 0); animation: write 2.2s linear calc(1.4s + var(--n) * 2.5s) forwards; }
+@keyframes ink { to { stroke-dashoffset: 0; } }
+@keyframes soak { to { fill-opacity: 1; } }
+@keyframes soak-in { to { opacity: 1; } }
+@keyframes take { 0% { visibility: hidden; } 66.7% { visibility: visible; } }
+@keyframes write { to { clip-path: inset(0 -4% 0 0); } }
+@keyframes p-tail { from { transform: rotate(3deg); } to { transform: rotate(-14deg); } }
+@keyframes p-palm { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes p-birds { to { transform: translate(260px, -40px); } }
+@media (max-width: 859px) {
+  .motion .desk.on .page { animation: follow 9s ease-in-out both; }
+  .desk .page { transform: translateX(calc(100vw - 1010px)); }
+}
+@keyframes follow { 0%, 22% { transform: translateX(-20px); } 100% { transform: translateX(calc(100vw - 1010px)); } }
