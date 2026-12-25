@@ -1,4 +1,4 @@
-"""Draws the two Warli scenes, opening and footer, and writes them into index.html.
+"""Draws the two Warli scenes, opening and footer, and writes them into looks.html.
 
 Run from the project folder:  python3 tools/warli.py
 Warli figures are built from triangles, circles and lines in rice white on mud.
@@ -230,12 +230,12 @@ def svg(parts, box, label):
     return f'<svg class="warli" viewBox="{box}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="{label}">' + ''.join(parts) + '</svg>'
 
 
-page = open('index.html').read()
+page = open('looks.html').read()
 for name, art in {
     'warli-top': svg(top, '0 0 1600 300', 'Warli-style painting: women carrying pots, a farmer with his cow and a milkman on a cycle pass under a spiral sun.'),
     'warli': svg(scene, '0 0 1600 420', 'Warli-style painting of a village: a farmer milks a cow, milk is poured at the collection centre, women carry pots and a milkman cycles by with his cans.'),
 }.items():
     page, n = re.subn(rf'<!--{name}-->.*?<!--/{name}-->', lambda _: f'<!--{name}-->{art}<!--/{name}-->', page, flags=re.S)
     assert n == 1, name
-open('index.html', 'w').write(page)
+open('looks.html', 'w').write(page)
 print(len(page) // 1024, 'KB')

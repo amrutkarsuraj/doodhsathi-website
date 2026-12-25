@@ -25,7 +25,7 @@ if (import.meta.env.DEV) {
   document.body.append(bar)
 }
 
-/* Language. English lives in index.html; Marathi in mr.js under the same keys. */
+/* Language. English lives in looks.html; Marathi in mr.js under the same keys. */
 const en = {}
 $$('[data-t]').forEach((el) => { en[el.dataset.t] = el.innerHTML })
 function setLanguage(lang) {

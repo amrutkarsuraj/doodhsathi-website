@@ -118,6 +118,71 @@ export function createScene(section, { frames, beats, side = 1, pool = false, du
     fragmentShader: 'uniform vec3 uColor; varying float vA; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(uColor, vA * .75 * smoothstep(.5, .05, d)); }' }))
   motes.frustumCulled = false; motes.renderOrder = -1; scene.add(motes)
 
+  /* A moon behind the can, then the sun */
+  const disc = (sun) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { uA: { value: 1 }, uTime: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: `uniform float uA, uTime; varying vec2 vUv;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+        float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+        void main(){ vec2 p = (vUv - .5) * 2.; float d = length(p), R = .42, disc = smoothstep(R, R - .008, d);
+          ${sun
+            ? 'vec3 c = mix(vec3(1.,.93,.70), vec3(1.,.74,.36), smoothstep(.0, R, d)); float halo = pow(max(0., 1. - d), 2.2) * (.75 + .06 * sin(uTime)); vec3 g = vec3(1.,.72,.38);'
+            : 'mat2 t = mat2(.8,.6,-.6,.8); vec2 q = p*4.2 + 5.; q += .5*vec2(n(q*1.7), n(q*1.7+9.)); float m = n(q)*.46; q = t*q*2.1; m += n(q)*.27; q = t*q*2.1; m += n(q)*.16; q = t*q*2.2; m += n(q)*.11; float round = sqrt(max(0., 1. - pow(d/R, 2.))); vec3 c = mix(vec3(.60,.70,.82), vec3(.95,.97,1.), smoothstep(.24,.66,m)) * (.62 + .38*round); float halo = pow(max(0., 1. - d), 2.6) * .55; vec3 g = vec3(.35,.55,.85);'}
+          gl_FragColor = vec4(mix(g, c, disc), max(disc * .94, halo) * uA); }` }))
+    m.renderOrder = -3; m.frustumCulled = false; scene.add(m); return m
+  }
+  const moon = pool ? disc(false) : null, sunrise = pool ? disc(true) : null
+  function moveSky(now) {
+    if (!moon) return
+    const deep = 1 + 500 / camera.position.z // further away, so drawn larger to match
+    const down = smooth((u - 0.3) / 0.9), r = phone ? Math.min(W * 0.27, H * 0.13) : H * 0.31
+    moon.visible = down < 1; moon.scale.setScalar((r / 0.21) * deep)
+    moon.position.set(((phone ? W * 0.27 : W * 0.31) - mx * 40) * deep, ((phone ? -H * (H < 700 ? 0.27 : 0.2) : H * 0.09) + my * 26 - down * H * 1.05) * deep, -500)
+    const rise = smooth((u - 2.3) / 2), q = phone ? W * 0.3 : H * 0.2
+    sunrise.visible = rise > 0; sunrise.scale.setScalar((q / 0.21) * deep); sunrise.material.uniforms.uA.value = rise; sunrise.material.uniforms.uTime.value = now
+    sunrise.position.set(((phone ? 0 : W * 0.03) - mx * 50) * deep, (-H * 0.85 + rise * H * (phone ? 0.42 : 0.5)) * deep, -500)
+  }
+
+  /* Rupee coins, thrown when the net amount lands */
+  const COINS = 34
+  let coins = null, flying = [], thrown = false
+  const pose4 = new THREE.Object3D()
+  if (beats.some((b) => b.coins)) document.fonts.load("750 40px 'Anek Devanagari Variable'", '₹').catch(() => {}).then(() => {
+    scene.environment = environment(renderer, { low: '0.25,0.38,0.52', high: '0.7,0.85,1.0', ground: '0.55,0.5,0.4', side: '3.0,2.6,1.8' }); renderer.toneMapping = THREE.NeutralToneMapping
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d')
+    g.fillStyle = '#f0b93a'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#a8741a'; g.lineWidth = 9; g.beginPath(); g.arc(128, 128, 108, 0, 7); g.stroke()
+    g.fillStyle = '#8c5d10'; g.font = "750 170px 'Anek Devanagari Variable', sans-serif"; g.textAlign = 'center'; g.fillText('₹', 128, 186)
+    const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.center.set(0.5, 0.5); map.rotation = Math.PI / 2
+    const gold = { metalness: 0.75, roughness: 0.28, transparent: true }, face = new THREE.MeshStandardMaterial({ ...gold, map })
+    coins = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 0.17, 40), [new THREE.MeshStandardMaterial({ ...gold, color: 0xd99a22 }), face, face], COINS)
+    coins.frustumCulled = false; coins.renderOrder = 8; coins.visible = false; scene.add(coins)
+  })
+  function moveCoins(now, dt) {
+    if (!coins) return
+    const at = beats.findIndex((b) => b.coins)
+    if (u < at + 0.05 || u > at + 0.9) thrown = false
+    if (!thrown && u > at + 0.27 && u < at + 0.6 && cards[3].card.visible) {
+      thrown = true; cards[3].card.getWorldPosition(v3)
+      const wide = cards[3].card.scale.x
+      flying = Array.from({ length: COINS }, () => ({ x: v3.x + (Math.random() - 0.5) * wide * 0.8, y: v3.y, z: v3.z + 40, vx: (Math.random() - (phone ? 0.5 : 0.62)) * W * (phone ? 0.55 : 0.3), vy: H * (0.95 + Math.random() * 0.75), vz: Math.random() * 320, a: Math.random() * 6, b: Math.random() * 6, sa: 4 + Math.random() * 7, sb: 2 + Math.random() * 5, wait: Math.random() * 0.45, r: Math.min(W, H) * (0.026 + Math.random() * 0.016) }))
+    }
+    coins.visible = flying.length > 0
+    if (!coins.visible) return
+    let up = false
+    for (let n = 0; n < COINS; n++) {
+      const o = flying[n]
+      if (o.wait > 0) { o.wait -= dt; up = true; pose4.scale.setScalar(0.0001) } else {
+        o.vy -= H * 1.9 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.z += o.vz * dt; o.a += o.sa * dt; o.b += o.sb * dt
+        if (o.y > -H) up = true
+        pose4.scale.setScalar(o.r)
+      }
+      pose4.position.set(o.x, o.y, o.z); pose4.rotation.set(o.a, 0, o.b); pose4.updateMatrix(); coins.setMatrixAt(n, pose4.matrix)
+    }
+    coins.instanceMatrix.needsUpdate = true
+    if (!up) flying = []
+  }
+
   /* The can that the question is about */
   let can = null, lid, stream, blob, poured = -1, pouring = 0, landing = 0
   const lip = new THREE.Vector3(), foot = new THREE.Vector3(), normal = new THREE.Vector3()
@@ -321,6 +386,9 @@ export function createScene(section, { frames, beats, side = 1, pool = false, du
     })
 
     movePaper(now, p, h)
+    moveSky(now)
+    group.updateMatrixWorld()
+    moveCoins(now, dt)
     if (pool) {
       if (p.wet > 0.85 && pouring < 0.1 && now > nextDrop) { fall(now, 0.3 + Math.random() * 0.22); nextDrop = now + 0.9 + Math.random() * 1.1 }
       group.updateMatrixWorld()
@@ -352,6 +420,7 @@ export function createScene(section, { frames, beats, side = 1, pool = false, du
       const o = Math.min(n ? smooth((u - n + 0.24) / 0.22) : 1, n < beats.length - 1 ? 1 - smooth((u - n - 0.5) / 0.2) : 1)
       el.style.opacity = o; el.style.visibility = o < 0.02 ? 'hidden' : 'visible'
       el.style.translate = `0 ${((u < n ? 1 - o : o - 1) * (phone ? 14 : 46)).toFixed(1)}px`
+      el.classList.toggle('live', o > 0.18)
       if (n) el.style.rotate = `x ${((u < n ? o - 1 : 1 - o) * 38).toFixed(1)}deg`
     })
     const now2 = Math.round(u - 0.12)

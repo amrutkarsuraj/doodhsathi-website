@@ -1,4 +1,4 @@
-// Marathi for new.html. Keys match its data-t attributes.
+// Marathi for index.html. Keys match its data-t attributes.
 export const mr = {
   n1: 'पेमेंट', n2: 'ॲप पहा', n3: 'सुरुवात', n4: 'प्रश्न',
   h1: 'या कॅनचे किती पैसे होतील?', r1: 'गाय', r2: '12.5 लिटर', r3: 'फॅट 3.8', r4: 'SNF 8.6',

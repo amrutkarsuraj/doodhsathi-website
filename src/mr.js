@@ -1,4 +1,4 @@
-// Marathi text. Keys match the data-t attributes in index.html.
+// Marathi text. Keys match the data-t attributes in looks.html.
 export const mr = {
   n1: 'बदल का करावा', n2: 'नोंद करून पहा', n3: 'सुविधा', n4: 'सुरुवात', n5: 'प्रश्न',
   n2b: 'नोंद करून पहा', n3b: 'सुविधा', n4b: 'सुरुवात', n5b: 'प्रश्न',

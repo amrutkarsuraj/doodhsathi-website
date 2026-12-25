@@ -4,6 +4,7 @@ import { contact } from '../site.config.js'
 import { calm, rupees, count } from '../motion.js'
 import { mr } from './mr.js'
 import { tiles, place, home } from './tour.js'
+import { liquid } from './liquid.js'
 
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
@@ -62,6 +63,17 @@ $('#back').addEventListener('click', () => {
   spots[was]?.focus({ preventScroll: true })
 })
 
+/* Headings arrive a word at a time */
+const headings = $$('.beat:not(.ask) h2, .head h2, #start h2, #questions h2, footer h2')
+function split() {
+  if (calm) return
+  for (const h of headings) h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--w:${i}">${w}</span>`).join(' ')
+}
+if (!calm) {
+  const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add('live'); seen.unobserve(e.target) } }, { threshold: 0.4 })
+  headings.filter((h) => !h.closest('.beat')).forEach((h) => seen.observe(h))
+}
+
 /* Language */
 const en = {}
 $$('[data-t]').forEach((el) => { en[el.dataset.t] = el.innerHTML })
@@ -69,6 +81,7 @@ function setLanguage(next) {
   lang = next
   $$('[data-t]').forEach((el) => { el.innerHTML = (lang === 'mr' && mr[el.dataset.t]) || en[el.dataset.t] })
   root.lang = lang
+  split()
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang))
   describe()
   try { localStorage.setItem('lang', lang) } catch {}
@@ -77,6 +90,20 @@ $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLanguage(b
 let saved
 try { saved = localStorage.getItem('lang') } catch {}
 setLanguage((new URLSearchParams(location.search).get('lang') ?? saved) === 'mr' ? 'mr' : 'en')
+
+/* The four readings run up to their values, once */
+if (!calm) $$('.reading span').forEach((el, i) => {
+  const text = el.textContent, value = /\d+\.\d/.exec(text)?.[0], start = performance.now() + 500 + i * 180
+  if (!value) return
+  const step = (now) => {
+    if (!now || root.lang !== lang || el.dataset.stop) return
+    const k = Math.min(1, Math.max(0, (now - start) / 1300))
+    el.textContent = text.replace(value, (value * (1 - Math.pow(1 - k, 3))).toFixed(1))
+    if (k < 1) requestAnimationFrame(step)
+  }
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { el.dataset.stop = 1; el.innerHTML = (lang === 'mr' && mr[el.dataset.t]) || en[el.dataset.t] }))
+  requestAnimationFrame(step)
+})
 
 /* Contact buttons, one for each detail filled in */
 const ways = [
@@ -136,6 +163,8 @@ function onScroll() {
   const up = Math.min(1, Math.max(0, (innerHeight * 1.05 - d.top) / (innerHeight * 0.75)))
   desk.style.setProperty('--lean', `${((1 - up) * 46).toFixed(2)}deg`)
   desk.classList.toggle('up', up > 0.82)
+  const line = $('#start ol').getBoundingClientRect()
+  $('#start ol').style.setProperty('--s', Math.min(1, Math.max(0, (innerHeight * 0.9 - line.top) / (innerHeight * 0.6))).toFixed(3))
   for (const f of facts) {
     const r = f.getBoundingClientRect()
     f.style.setProperty('--f', Math.min(1, Math.max(0, (innerHeight * 0.95 - r.top) / (innerHeight * 0.55))).toFixed(3))
@@ -178,6 +207,15 @@ new IntersectionObserver(([e], me) => {
   if (!calm) import('./yourcan.js').then((m) => m.yourCan($('#yours-can'), () => +L.value)).catch(() => {})
 }, { rootMargin: '600px' }).observe($('#yours'))
 
+if (!calm) {
+  liquid(grounds.filter((s) => !['ask', 'questions'].includes(s.id)))
+  new IntersectionObserver(([e], me) => {
+    if (!e.isIntersecting) return
+    me.disconnect()
+    import('./things.js').then((m) => m.things($('#facts'))).catch(() => {})
+  }, { rootMargin: '900px' }).observe($('#facts'))
+}
+
 const plain = () => root.classList.remove('motion')
 if (!calm) import('./scene.js').then(({ createScene }) => {
   first = createScene($('#ask'), { pool: true, dust: '#ffdf9a', frames: ['entry-0', 'entry-1', 'entry-2', 'entry-3', 'entry-4', 'entry-5'],
@@ -192,7 +230,7 @@ if (!calm) import('./scene.js').then(({ createScene }) => {
   createScene($('#payday'), { side: -1, dust: '#ffffff', frames: ['pay-0', 'pay-1', 'receipt', 'bulk-0', 'bulk-1'],
     beats: [
       { frames: ['pay-0'], cam: [0.4, 0.3, 1.25], phone: [0.37, 0.3, 1.6, 1], rx: -14, ry: -14 },
-      { frames: ['pay-0', 'pay-1', 'pay-1', 'pay-1'], cam: [0.39, 0.78, 1.4], phone: [0.39, 0.78, 1.6, 1], ry: -10, cards: [{ r: [0.0959, 0.6528, 0.6798, 0.6958], at: 0.32, on: 1, z: 50, round: 0.006 }, { r: [0.0959, 0.6958, 0.6798, 0.7388], at: 0.4, on: 1, z: 78, round: 0.006 }, { r: [0.0959, 0.7388, 0.6798, 0.7817], at: 0.48, on: 1, z: 106, round: 0.006 }, { r: [0.1017, 0.8558, 0.674, 0.9524], at: 0.62, on: 1, z: 140, round: 0.0135 }] },
+      { frames: ['pay-0', 'pay-1', 'pay-1', 'pay-1'], cam: [0.39, 0.78, 1.4], phone: [0.39, 0.78, 1.6, 1], ry: -10, coins: true, cards: [{ r: [0.0959, 0.6528, 0.6798, 0.6958], at: 0.32, on: 1, z: 50, round: 0.006 }, { r: [0.0959, 0.6958, 0.6798, 0.7388], at: 0.4, on: 1, z: 78, round: 0.006 }, { r: [0.0959, 0.7388, 0.6798, 0.7817], at: 0.48, on: 1, z: 106, round: 0.006 }, { r: [0.1017, 0.8558, 0.674, 0.9524], at: 0.62, on: 1, z: 140, round: 0.0135 }] },
       { frames: ['receipt'], cam: [0.5, 0.5, 1.22], phone: [0.5, 0.5, 1.95], ry: -11, slip: true, cards: [{ r: [0.3, 0.1171, 0.6996, 0.8823], z: 60, round: 0.0245 }] },
       { turn: true, fan: true, frames: ['bulk-0', 'bulk-1', 'bulk-1'], cam: [0.5, 0.36, 1.15], phone: [0.33, 0.42, 1.6, 1], ry: -10 },
     ] })
