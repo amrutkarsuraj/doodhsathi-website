@@ -1,3 +1,4 @@
+import { contactForm } from './contact.js'
 import './style.css'
 import { charts, rateAt } from '../rates.js'
 import { contact } from '../site.config.js'
@@ -118,6 +119,8 @@ for (const [label, href] of ways) {
 }
 $('#contact').hidden = !ways.length
 
+contactForm($('#write'))
+
 /* Your next can */
 const [L, F, S] = ['#i-l', '#i-f', '#i-s'].map((s) => $(s))
 let chart
@@ -230,8 +233,16 @@ if (!calm) import('./scene.js').then(({ createScene }) => {
   createScene($('#payday'), { side: -1, dust: '#ffffff', frames: ['pay-0', 'pay-1', 'receipt', 'bulk-0', 'bulk-1'],
     beats: [
       { frames: ['pay-0'], cam: [0.4, 0.3, 1.25], phone: [0.37, 0.3, 1.6, 1], rx: -14, ry: -14 },
-      { frames: ['pay-0', 'pay-1', 'pay-1', 'pay-1'], cam: [0.39, 0.78, 1.4], phone: [0.39, 0.78, 1.6, 1], ry: -10, coins: true, cards: [{ r: [0.0959, 0.6528, 0.6798, 0.6958], at: 0.32, on: 1, z: 50, round: 0.006 }, { r: [0.0959, 0.6958, 0.6798, 0.7388], at: 0.4, on: 1, z: 78, round: 0.006 }, { r: [0.0959, 0.7388, 0.6798, 0.7817], at: 0.48, on: 1, z: 106, round: 0.006 }, { r: [0.1017, 0.8558, 0.674, 0.9524], at: 0.62, on: 1, z: 140, round: 0.0135 }] },
-      { frames: ['receipt'], cam: [0.5, 0.5, 1.22], phone: [0.5, 0.5, 1.95], ry: -11, slip: true, cards: [{ r: [0.3, 0.1171, 0.6996, 0.8823], z: 60, round: 0.0245 }] },
+      { frames: ['pay-0', 'pay-1', 'pay-1', 'pay-1'], cam: [0.39, 0.78, 1.4], phone: [0.39, 0.78, 1.6, 1], ry: -10, cash: true, cards: [{ r: [0.0959, 0.6528, 0.6798, 0.6958], at: 0.32, on: 1, z: 50, round: 0.006 }, { r: [0.0959, 0.6958, 0.6798, 0.7388], at: 0.4, on: 1, z: 78, round: 0.006 }, { r: [0.0959, 0.7388, 0.6798, 0.7817], at: 0.48, on: 1, z: 106, round: 0.006 }, { r: [0.1017, 0.8558, 0.674, 0.9524], at: 0.62, on: 1, z: 140, round: 0.0135 }] },
+      { frames: ['receipt'], cam: [0.5, 0.5, 1.22], phone: [0.5, 0.5, 1.95], ry: -11, slip: true, cards: [{ r: [0.3, 0.1171, 0.6996, 0.8823], z: 60, round: 0.0245 }, { r: [0.4913, 0.7847, 0.5838, 0.8433], at: 0.2, z: 84, round: 0.0183 }] },
       { turn: true, fan: true, frames: ['bulk-0', 'bulk-1', 'bulk-1'], cam: [0.5, 0.36, 1.15], phone: [0.33, 0.42, 1.6, 1], ry: -10 },
+    ] })
+  createScene($('#today'), { dust: '#9fd0ff', frames: ['dashboard', 'dash-revenue', 'dash-down', 'dash-all', 'dash-hide'],
+    beats: [
+      { frames: ['dashboard'], cam: [0.5, 0.5, 1], phone: [0.8, 0.25, 2.1, 1], rx: -8, ry: -14, cards: [{ r: [0.7075, 0.05, 0.8117, 0.158], z: 90, round: 0.015 }, { r: [0.82, 0.05, 0.9242, 0.158], at: 0.16, z: 130, round: 0.015 }] },
+      { frames: ['dashboard'], cam: [0.746, 0.44, 2], phone: [0.746, 0.46, 2.05, 1.1], ry: -11, cards: [{ r: [0.525, 0.4053, 0.9667, 0.4507], at: 0.10, z: 50, round: 0.006 }, { r: [0.525, 0.478, 0.9667, 0.5227], at: 0.24, z: 86, round: 0.006 }, { r: [0.525, 0.55, 0.9667, 0.5953], at: 0.38, z: 122, round: 0.006 }] },
+      { frames: ['dashboard', 'dashboard', 'dash-revenue'], cam: [0.746, 0.8, 1.9], phone: [0.746, 0.8, 1.95, 1.1], ry: -13, cards: [{ r: [0.5108, 0.7013, 0.981, 0.9693], z: 90, round: 0.015 }] },
+      { frames: ['dash-down'], cam: [0.746, 0.42, 2], phone: [0.746, 0.44, 2.05, 1.1], ry: -10, cards: [{ r: [0.525, 0.37, 0.9667, 0.4165], at: 0.10, z: 50, round: 0.006 }, { r: [0.525, 0.423, 0.9667, 0.47], at: 0.24, z: 86, round: 0.006 }, { r: [0.525, 0.4765, 0.9667, 0.526], at: 0.38, z: 122, round: 0.006 }] },
+      { frames: ['dash-all', 'dash-hide', 'dash-hide'], cam: [0.5, 0.5, 1.45], phone: [0.5, 0.5, 2.5, 0.95], ry: -12, cards: [{ r: [0.3516, 0.2823, 0.6484, 0.716], at: 0.36, on: 1, z: 80, round: 0.0172 }] },
     ] })
 }).catch((e) => { console.warn('3D is off:', e); plain() })

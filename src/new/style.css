@@ -149,3 +149,19 @@ footer .amount{grid-column:1/-1;font-size:clamp(3.2rem,7.4vw,8.6rem);color:var(-
   footer .amount{grid-column:1/3;grid-row:3} footer .at{grid-column:2/4;grid-row:3;align-self:center;padding-left:6vw;padding-right:16vw}
   .motion #yours-can{height:11vw}
 }
+
+/* Dashboard steps */
+#today .beat dl div{border-color:#ffffff2e} #today .beat .amount{margin-top:.18em}
+
+/* Contact form: a card that stands up on arrival and turns over once sent */
+#write{padding:clamp(80px,10vw,150px) var(--pad);display:grid;grid-template-columns:.8fr 1.2fr;gap:36px 6vw;align-items:start;perspective:1600px} #write .head{display:grid;gap:.9em} #write h2{font-size:clamp(2.6rem,5vw,6rem)} :lang(mr) #write h2{line-height:1.36}
+.card{display:grid;transform-style:preserve-3d} .card>*{grid-area:1/1;background:var(--milk);border-radius:18px;padding:clamp(22px,2.8vw,48px);box-shadow:0 26px 70px #06192c2e;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card form{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(20px,2.6vw,44px)} .card label{display:grid;align-content:end;gap:2px;font-weight:600} .card .wide,.note,.send{grid-column:1/-1}
+.card :is(input,select,textarea){font:inherit;font-weight:450;font-size:1.12rem;color:inherit;width:100%;min-height:48px;padding:.5em 0 .25em;border:0;border-radius:0;border-bottom:2px solid #06192c80;background:linear-gradient(var(--blue),var(--blue)) no-repeat 0 100%/0 3px;transition:background-size .35s;outline:0} .card textarea{resize:vertical;display:block} .card option{color:var(--ink);background:#fff}
+.card :is(input,select,textarea):focus{background-size:100% 3px;border-color:var(--blue)} .card [aria-invalid=true]{border-color:#b3261e}
+.trap{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .note{color:#b3261e;font-weight:600} .note:empty{display:none}
+.send{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap} .send p{flex:1 1 15em;font-size:.95rem;color:#3f5163} .card button{background:var(--ink);color:var(--milk);font-weight:700;font-size:1.15rem;min-height:54px;padding:.5em 1.7em .3em;border-radius:12px;transition:translate .2s,background .2s} .card button:hover{background:#0a4f9e} .card button:active{translate:0 2px} .card button:disabled{opacity:.7;cursor:progress}
+.back{display:grid;align-content:center;justify-items:start;gap:18px;transform:rotateY(180deg);background:var(--ink)!important;color:var(--milk)} .back h3{font-size:clamp(2.4rem,4.4vw,5rem);font-weight:760;font-stretch:78%;line-height:1.1;margin:0;color:var(--ghee)} .back p{font-size:1.25rem;max-width:24em} .card .back button{background:var(--milk);color:var(--ink)}
+.card.sent{transform:rotateY(180deg)} .motion .card{transition:transform 1s cubic-bezier(.3,1.25,.5,1)} .motion .card:not(.in){transform:rotateX(38deg) translateY(90px)}
+@media (max-width:859px){#write{grid-template-columns:1fr}} @media (max-width:520px){.card form{grid-template-columns:1fr;gap:20px}}
+@media (min-width:860px) and (max-width:1100px){header nav{gap:14px} header nav a,.lang button{font-size:.95rem}}

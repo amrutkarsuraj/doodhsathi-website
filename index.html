@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header data-ground="night">
   <a class="brand" href="#ask"><img src="./logo_mark.png" alt="" width="38" height="38"><span>DoodhSathi</span></a>
-  <nav aria-label="Main"><a href="#payday" data-t="n1">Payday</a><a href="#tour" data-t="n2">Look around</a><a href="#start" data-t="n3">Getting started</a><a href="#questions" data-t="n4">Questions</a></nav>
+  <nav aria-label="Main"><a href="#payday" data-t="n1">Payday</a><a href="#today" data-t="n5">Dashboard</a><a href="#tour" data-t="n2">Look around</a><a href="#start" data-t="n3">Getting started</a><a href="#questions" data-t="n4">Questions</a><a href="#write" data-t="n6">Contact</a></nav>
   <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="en">English</button><button type="button" data-lang="mr" lang="mr">मराठी</button></div>
 </header>
 
@@ -44,15 +44,27 @@
     <div class="beat"><h2 data-t="p0">Fifteen days later, it’s payday</h2><p data-t="p0p">Suresh has also taken an advance and a bag of feed. What does he get?</p><img loading="lazy" src="./app/pay-0.webp" alt="Payment entry for farmer 101 with dates chosen" width="2400" height="1500"></div>
     <div class="beat"><h2 data-t="p1">One press takes it all off</h2>
       <dl><div><dt data-t="l1">Milk</dt><dd>13,521.85</dd></div><div><dt data-t="l2">Advance</dt><dd>−1,500.00</dd></div><div><dt data-t="l3">Feed</dt><dd>−1,450.00</dd></div><div><dt data-t="l4">Deduction</dt><dd>−120.00</dd></div></dl><p class="amount">₹10,451.85</p><img loading="lazy" src="./app/pay-1.webp" alt="Net amount payable ₹10,451.85" width="2400" height="1500"></div>
-    <div class="beat"><h2 data-t="p2">He leaves with a printed slip</h2><p data-t="p2p">Milk, every deduction and the net amount, on 80 mm roll paper.</p><img loading="lazy" src="./app/receipt.webp" alt="Payment receipt with Print button" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="p2">His receipt is ready to share</h2><p data-t="p2p">Milk, every deduction and the net amount in one PDF. Press Share to open it, then send it to the farmer.</p><img loading="lazy" src="./app/receipt.webp" alt="Payment receipt with Share button" width="2400" height="1500"></div>
     <div class="beat"><h2 data-t="p3">Or settle all twelve at once</h2><p class="amount">₹1,53,908</p><p data-t="p3p">Choose the dates and press Generate. Anything a farmer still owes carries forward.</p><img loading="lazy" src="./app/bulk-1.webp" alt="Bulk settlement for twelve farmers" width="2400" height="1500"></div>
+  </div>
+</section>
+
+<section id="today" class="scene" data-ground="night">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="beat"><h2 data-t="d0">And how is today going?</h2><p data-t="d0p">Open the app and it is there at the top: today’s litres, and what the milk is worth.</p><img loading="lazy" src="./app/dashboard.webp" alt="Dashboard with today’s collection, 133.0 litres, and revenue, ₹5,710" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="d1">Cow and buffalo, counted apart</h2>
+      <dl><div><dt data-t="d1a">Cow</dt><dd>98.5 L</dd></div><div><dt data-t="d1b">Buffalo</dt><dd>34.5 L</dd></div></dl><p class="amount">133.0 L</p><p data-t="d1p">Morning and evening sit side by side.</p></div>
+    <div class="beat"><h2 data-t="d2">Is the milk going up or down?</h2><p data-t="d2p">Seven days on one chart, cow and buffalo. Switch it to revenue, daily total, or morning against evening.</p><img loading="lazy" src="./app/dash-revenue.webp" alt="Dashboard chart switched to the seven-day revenue trend" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="d3">Is the quality holding?</h2><p data-t="d3p">Today’s average fat, SNF and lacto, for cow and for buffalo. A full can counts for more than a small one.</p><img loading="lazy" src="./app/dash-down.webp" alt="Quality Average table on the dashboard" width="2400" height="1500"></div>
+    <div class="beat"><h2 data-t="d4">Keep only what you look at</h2><p data-t="d4p">Further down are your totals since the first entry. Show / Hide puts away any part you do not need.</p><img loading="lazy" src="./app/dash-hide.webp" alt="Show / Hide on Dashboard, with a switch for each part" width="2400" height="1500"></div>
   </div>
 </section>
 
 <section id="tour" data-ground="field">
   <div class="head"><h2 data-t="t0">Go on, open something</h2><p data-t="t0p">This is the app’s own home screen, filled with a sample dairy. Every tile opens.</p></div>
   <div class="desk">
-    <div class="window" id="window"><div class="home" id="home"><img src="./app/dashboard.webp" srcset="./app/dashboard-s.webp 1280w, ./app/dashboard.webp 2400w" sizes="(max-width: 859px) 190vw, 68vw" loading="lazy" alt="DoodhSathi home screen with ten tiles, today’s collection and a seven-day trend" width="2400" height="1500"></div><div class="open" id="open" hidden><img alt="" width="2400" height="1500"></div><button type="button" id="back" hidden><span data-t="t1">Back to home</span></button></div>
+    <div class="window" id="window"><div class="home" id="home"><img decoding="async" src="./app/dashboard.webp" srcset="./app/dashboard-s.webp 1280w, ./app/dashboard.webp 2400w" sizes="(max-width: 859px) 190vw, 68vw" loading="lazy" alt="DoodhSathi home screen with ten tiles, today’s collection and a seven-day trend" width="2400" height="1500"></div><div class="open" id="open" hidden><img alt="" width="2400" height="1500"></div><button type="button" id="back" hidden><span data-t="t1">Back to home</span></button></div>
     <div class="say" aria-live="polite"><h3 id="say-h"></h3><p id="say-p"></p><p class="seen" id="seen"></p></div>
   </div>
   <div class="names" id="names"></div>
@@ -60,7 +72,7 @@
 
 <section id="facts" data-ground="ghee">
   <div class="pin" aria-hidden="true"><canvas></canvas></div>
-  <div class="fact"><h2 data-t="f1">No internet needed</h2><div class="thing" aria-hidden="true"></div><p data-t="f1p">Entry, rates, payment and printing all run on your own Windows computer.</p></div>
+  <div class="fact"><h2 data-t="f1">No internet needed</h2><div class="thing" aria-hidden="true"></div><p data-t="f1p">Entry, rates, payment and receipts all run on your own Windows computer.</p></div>
   <div class="fact"><h2 data-t="f2">A copy every day</h2><div class="thing" aria-hidden="true"></div><p data-t="f2p">Choose a pen drive or folder once. The backup is taken daily, and one button brings it back.</p></div>
   <div class="fact"><h2 data-t="f3">Opens with your PIN</h2><div class="thing" aria-hidden="true"></div><p data-t="f3p">It is asked each time the app opens. Keep it safe, because a forgotten PIN cannot be recovered.</p></div>
 </section>
@@ -82,6 +94,23 @@
     <details><summary data-t="q3">Can a farmer bring both cow and buffalo milk?</summary><p data-t="q3p">Yes. Each can is its own entry with its own fat, SNF and rate, and both are added into the same payment.</p></details>
     <details><summary data-t="q4">Can two computers share the same records?</summary><p data-t="q4p">Not at present. Each installation keeps its own records.</p></details>
     <details><summary data-t="q5">Which language is the app in?</summary><p data-t="q5p">The screens are mainly in English, with Marathi in parts of the settings. The install guide is in English and Marathi.</p></details>
+  </div>
+</section>
+<section id="write" data-ground="day">
+  <div class="head"><h2 data-t="w0">See it with your own cans</h2><p data-t="w0p">Tell us about your dairy, and ask for a demo or help setting it up.</p></div>
+  <div class="card">
+    <form novalidate>
+      <label><span data-t="w1">Your name</span><input name="name" autocomplete="name" maxlength="80" required></label>
+      <label><span data-t="w2">Mobile number</span><input name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+      <label><span data-t="w3">Dairy or village</span><input name="dairy" autocomplete="organization" maxlength="120"></label>
+      <label><span data-t="w4">How many farmers bring milk?</span><select name="farmers"><option value="" data-t="w4a">Choose</option><option value="small" data-t="w4b">Up to 50</option><option value="middle" data-t="w4c">50 to 200</option><option value="large" data-t="w4d">More than 200</option></select></label>
+      <label class="wide"><span data-t="w5">Email, if you use one</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+      <label class="wide"><span data-t="w6">What would you like to know?</span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="note" role="alert"></p>
+      <div class="send"><button type="submit" data-t="w7">Send</button><p data-t="w8">Your details come to us by email. This website does not keep them.</p></div>
+    </form>
+    <div class="back"><h3 data-t="w9">Thank you</h3><p id="reply" role="status"></p><button type="button" data-t="w10">Write another</button></div>
   </div>
 </section>
 </main>

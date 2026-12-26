@@ -1,4 +1,4 @@
-// Printed slips: a curling sheet of roll paper with the figures drawn on it.
+// The shared receipt as a PDF page, and a small card for each farmer.
 import * as THREE from 'three'
 
 const FONT = "'Anek Devanagari Variable', sans-serif"
@@ -16,8 +16,10 @@ export const receipt = () => draw(512, 860, (g) => {
     g.textAlign = 'left'; g.fillText(a, 44, y); g.textAlign = 'right'; g.fillText(b, 468, y)
   }
   const rule = (y) => { for (let x = 44; x < 468; x += 14) g.fillRect(x, y, 8, 2) }
-  g.textAlign = 'center'; g.font = `750 46px ${FONT}`; g.fillText('Sample Dairy', 256, 96)
-  g.font = `450 30px ${FONT}`; g.fillText('Payment Receipt', 256, 142); rule(176)
+  g.fillStyle = '#1673d1'; g.fillRect(0, 0, 512, 168); g.fillStyle = '#fff'; g.textAlign = 'left'
+  g.font = `750 46px ${FONT}`; g.fillText('Sample Dairy', 44, 84); g.font = `450 30px ${FONT}`; g.fillText('Payment Receipt', 44, 130)
+  g.beginPath(); g.roundRect(376, 52, 92, 54, 12); g.fill(); g.fillStyle = '#1673d1'; g.textAlign = 'center'; g.font = `750 34px ${FONT}`; g.fillText('PDF', 422, 91)
+  g.fillStyle = '#10202e'
   row(232, 'Farmer', '101'); row(278, '', 'Suresh Jadhav'); row(324, 'Period', '12/12 to 26/12'); rule(358)
   row(414, 'Milk', '13,521.85'); row(464, 'Advance', '−1,500.00'); row(514, 'Deduction', '−120.00'); row(564, 'Feed', '−1,450.00'); rule(598)
   row(668, 'Net', '₹10,451.85', true); rule(704); row(764, 'Mode', 'Cash')

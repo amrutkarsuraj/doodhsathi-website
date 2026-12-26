@@ -3,6 +3,7 @@
 // One unit is one CSS pixel at z = 0, so poses are given in page measures.
 import * as THREE from 'three'
 import { buildCan, buildStream, environment, RINGS as LOOPS, SIDES } from '../hero.js'
+import { notes } from './notes.js'
 import { paper, receipt, small as slip, farmers } from './paper.js'
 import { night } from './yourcan.js'
 
@@ -144,42 +145,40 @@ export function createScene(section, { frames, beats, side = 1, pool = false, du
     sunrise.position.set(((phone ? 0 : W * 0.03) - mx * 50) * deep, (-H * 0.85 + rise * H * (phone ? 0.42 : 0.5)) * deep, -500)
   }
 
-  /* Rupee coins, thrown when the net amount lands */
-  const COINS = 34
-  let coins = null, flying = [], thrown = false
+  /* Rupee notes, thrown when the net amount lands */
+  const NOTES = 26
+  let cash = null, flying = [], thrown = false
   const pose4 = new THREE.Object3D()
-  if (beats.some((b) => b.coins)) document.fonts.load("750 40px 'Anek Devanagari Variable'", '₹').catch(() => {}).then(() => {
-    scene.environment = environment(renderer, { low: '0.25,0.38,0.52', high: '0.7,0.85,1.0', ground: '0.55,0.5,0.4', side: '3.0,2.6,1.8' }); renderer.toneMapping = THREE.NeutralToneMapping
-    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d')
-    g.fillStyle = '#f0b93a'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#a8741a'; g.lineWidth = 9; g.beginPath(); g.arc(128, 128, 108, 0, 7); g.stroke()
-    g.fillStyle = '#8c5d10'; g.font = "750 170px 'Anek Devanagari Variable', sans-serif"; g.textAlign = 'center'; g.fillText('₹', 128, 186)
-    const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.center.set(0.5, 0.5); map.rotation = Math.PI / 2
-    const gold = { metalness: 0.75, roughness: 0.28, transparent: true }, face = new THREE.MeshStandardMaterial({ ...gold, map })
-    coins = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 0.17, 40), [new THREE.MeshStandardMaterial({ ...gold, color: 0xd99a22 }), face, face], COINS)
-    coins.frustumCulled = false; coins.renderOrder = 8; coins.visible = false; scene.add(coins)
+  if (beats.some((b) => b.cash)) document.fonts.load("750 40px 'Anek Devanagari Variable'", '₹5रु').catch(() => {}).then(() => {
+    cash = notes(NOTES); scene.add(cash)
+    renderer.initTexture(cash.material.uniforms.uMap.value); renderer.compile(scene, camera)
   })
-  function moveCoins(now, dt) {
-    if (!coins) return
-    const at = beats.findIndex((b) => b.coins)
+  function moveCash(now, dt) {
+    if (!cash) return
+    const at = beats.findIndex((b) => b.cash)
     if (u < at + 0.05 || u > at + 0.9) thrown = false
     if (!thrown && u > at + 0.27 && u < at + 0.6 && cards[3].card.visible) {
       thrown = true; cards[3].card.getWorldPosition(v3)
-      const wide = cards[3].card.scale.x
-      flying = Array.from({ length: COINS }, () => ({ x: v3.x + (Math.random() - 0.5) * wide * 0.8, y: v3.y, z: v3.z + 40, vx: (Math.random() - (phone ? 0.5 : 0.62)) * W * (phone ? 0.55 : 0.3), vy: H * (0.95 + Math.random() * 0.75), vz: Math.random() * 320, a: Math.random() * 6, b: Math.random() * 6, sa: 4 + Math.random() * 7, sb: 2 + Math.random() * 5, wait: Math.random() * 0.45, r: Math.min(W, H) * (0.026 + Math.random() * 0.016) }))
+      const wide = cards[3].card.scale.x, size = phone ? W * 0.27 : Math.min(W * 0.115, H * 0.21)
+      flying = Array.from({ length: NOTES }, () => ({ x: v3.x + (Math.random() - 0.5) * wide * 0.7, y: v3.y, z: v3.z + 60 + Math.random() * 60, vx: (Math.random() - (phone ? 0.5 : 0.6)) * W * (phone ? 0.5 : 0.3), vy: H * (0.95 + Math.random() * 0.8), vz: Math.random() * 130, a: Math.random() * 6, sa: (1.2 + Math.random() * 2.2) * (Math.random() < 0.5 ? -1 : 1), seed: Math.random() * 6, wait: Math.random() * 0.7, r: size * (0.85 + Math.random() * 0.3) }))
     }
-    coins.visible = flying.length > 0
-    if (!coins.visible) return
+    cash.visible = flying.length > 0
+    if (!cash.visible) return
+    // Paper reaches a slow, swaying fall; once the reader moves on it clears quickly.
+    const slowest = -H * (u > at + 0.72 || u < at ? 1.5 : 0.36)
     let up = false
-    for (let n = 0; n < COINS; n++) {
+    for (let n = 0; n < NOTES; n++) {
       const o = flying[n]
       if (o.wait > 0) { o.wait -= dt; up = true; pose4.scale.setScalar(0.0001) } else {
-        o.vy -= H * 1.9 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.z += o.vz * dt; o.a += o.sa * dt; o.b += o.sb * dt
-        if (o.y > -H) up = true
+        o.vy = Math.max(o.vy - H * 1.7 * dt, lerp(o.vy, slowest, 1 - Math.exp(-dt * 6))); o.vx *= Math.exp(-dt * 0.9); o.vz *= Math.exp(-dt * 1.5)
+        const sway = Math.sin(now * 2.1 + o.seed) * (o.vy < 0 ? 1 : 0.2)
+        o.x += (o.vx + sway * W * 0.035) * dt; o.y += o.vy * dt; o.z += o.vz * dt; o.a += o.sa * dt
+        if (o.y > -H * 0.8) up = true
         pose4.scale.setScalar(o.r)
       }
-      pose4.position.set(o.x, o.y, o.z); pose4.rotation.set(o.a, 0, o.b); pose4.updateMatrix(); coins.setMatrixAt(n, pose4.matrix)
+      pose4.position.set(o.x, o.y, o.z); pose4.rotation.set(o.a, Math.sin(now * 1.3 + o.seed) * 0.5, Math.sin(now * 1.7 + o.seed * 2) * 0.55); pose4.updateMatrix(); cash.setMatrixAt(n, pose4.matrix)
     }
-    coins.instanceMatrix.needsUpdate = true
+    cash.instanceMatrix.needsUpdate = true; cash.material.uniforms.uTime.value = now
     if (!up) flying = []
   }
 
@@ -255,7 +254,7 @@ export function createScene(section, { frames, beats, side = 1, pool = false, du
   const wantsPaper = beats.some((b) => b.slip || b.fan)
   let bill = null, fan = []
   if (wantsPaper) document.fonts.load("750 40px 'Anek Devanagari Variable'", '₹Aa1').catch(() => {}).then(() => {
-    bill = paper(receipt(), 46); bill.renderOrder = 5; group.add(bill)
+    bill = paper(receipt(), 14); bill.renderOrder = 5; group.add(bill)
     fan = farmers.map((f, n) => { const m = paper(slip(f, n), 16), s = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shade(20)); s.material.depthTest = false; s.renderOrder = 4 + n * 0.02; m.renderOrder = 4.01 + n * 0.02; m.shadow = s; s.visible = false; group.add(m, s); return m })
   })
   function movePaper(now, p, h) {
@@ -334,7 +333,7 @@ export function createScene(section, { frames, beats, side = 1, pool = false, du
     if (!seen) return
     requestAnimationFrame(draw)
     const now = ms / 1000
-    const dt = Math.min(0.05, now - last); last = now
+    const dt = clamp(now - last, 0, 0.05); last = now
     const goal = target()
     u = Math.abs(goal - u) > 2.5 ? goal : lerp(u, goal, 1 - Math.exp(-dt * 9))
     mx = lerp(mx, tx, 1 - Math.exp(-dt * 5)); my = lerp(my, ty, 1 - Math.exp(-dt * 5))
@@ -388,7 +387,7 @@ export function createScene(section, { frames, beats, side = 1, pool = false, du
     movePaper(now, p, h)
     moveSky(now)
     group.updateMatrixWorld()
-    moveCoins(now, dt)
+    moveCash(now, dt)
     if (pool) {
       if (p.wet > 0.85 && pouring < 0.1 && now > nextDrop) { fall(now, 0.3 + Math.random() * 0.22); nextDrop = now + 0.9 + Math.random() * 1.1 }
       group.updateMatrixWorld()

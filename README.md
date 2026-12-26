@@ -8,11 +8,21 @@ The public site for the DoodhSathi app. Vite and Three.js, no backend.
 
 Upload everything inside `dist/` to `public_html` on the host.
 
+The contact form (`src/new/contact.js`) posts to `public/contact.php`, which emails it,
+so the host needs PHP with mail switched on. The address stays out of git: create
+`public/contact-config.php` with
+
+    <?php
+    return ['to' => 'you@example.com', 'from' => 'website@your-domain.com'];
+
+then build and upload. Mail is most likely to reach the inbox when `from` is a real
+mailbox on the site's own domain. The form cannot send from `npm run dev`.
+
 There are two pages. `index.html` is the main page: it asks what a can is worth and
 shows the real app; its code is in `src/new/` (`main.js` steps and buttons, `scene.js` 3D window, the
-pouring can and the lifted pieces, `paper.js` the printed slips, `yourcan.js` the calculator's can,
+pouring can and the lifted pieces, `paper.js` the PDF receipt and farmer cards, `notes.js` the falling rupee notes, `yourcan.js` the calculator's can,
 `things.js` the computer, pen drive and PIN pad, `liquid.js` the moving edges,
-`tour.js` the clickable home screen, `mr.js` Marathi, `style.css`). `looks.html` is the earlier
+`tour.js` the clickable home screen (the dashboard steps above it are in `main.js`), `mr.js` Marathi, `style.css`). `looks.html` is the earlier
 design with the six looks, kept aside: nothing links to it and search engines are
 asked to skip it. The main page's pictures in `public/app/` are taken from the app with
 invented farmers; retake them when the app's screens change.
@@ -20,6 +30,7 @@ invented farmers; retake them when the app's screens change.
 | To change | Edit |
 |---|---|
 | WhatsApp, phone, email | `src/site.config.js` |
+| Where the contact form's mail goes | `public/contact-config.php` (see below) |
 | Main page: English text | `index.html` |
 | Main page: Marathi text | `src/new/mr.js`, same keys as `data-t` in `index.html` |
 | Earlier design: English text | `looks.html` |
